@@ -434,5 +434,9 @@ fn distance(first: [f64; 3], second: [f64; 3]) -> f64 {
 }
 
 fn anomaly_rate(anomalies: u64, checks: u64) -> Option<f64> {
-    (checks != 0).then(|| anomalies as f64 / checks as f64)
+    if checks == 0 {
+        None
+    } else {
+        Some(anomalies as f64 / checks as f64)
+    }
 }
