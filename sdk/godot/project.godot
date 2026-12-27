@@ -1,0 +1,8 @@
+config_version=5
+
+[application]
+config/name="FairVerity Movement Sample"
+config/features=PackedStringArray("4.3")
+
+[rendering]
+renderer/rendering_method="gl_compatibility"

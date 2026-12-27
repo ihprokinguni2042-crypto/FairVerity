@@ -1,0 +1,25 @@
+[package]
+name = "fairverity"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "Signed game-file integrity and advisory server validation"
+license = "MIT"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+ed25519-dalek = { version = "2.2", default-features = false, features = ["std", "zeroize"] }
+hex = "0.4"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10.9"
+thiserror = "2.0"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rustix = { version = "1.1", features = ["fs", "process"] }
+
+[dev-dependencies]
+getrandom = "0.4"
+tempfile = "3.27"

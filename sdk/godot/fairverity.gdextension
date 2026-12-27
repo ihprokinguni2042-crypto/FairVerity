@@ -1,0 +1,9 @@
+[configuration]
+entry_symbol = "fairverity_library_init"
+compatibility_minimum = "4.3"
+
+[libraries]
+linux.x86_64 = "res://bin/libfairverity_godot.so"
+
+[dependencies]
+linux.x86_64 = { "res://bin/libfairverity.so": "" }

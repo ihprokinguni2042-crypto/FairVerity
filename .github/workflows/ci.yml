@@ -1,0 +1,52 @@
+name: Verify
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      QT_QPA_PLATFORM: offscreen
+      QT_QUICK_BACKEND: software
+      CARGO_BUILD_JOBS: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Rust toolchain
+        run: rustup toolchain install stable --profile minimal --component rustfmt,clippy && rustup default stable
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+      - name: Lint
+        run: cargo clippy --locked --all-targets -- -D warnings
+      - name: Build
+        run: cargo build --locked
+      - name: Test
+        run: cargo test --locked
+      - name: Exercise the native ABI
+        run: |
+          cc -std=c11 -Wall -Wextra -Werror -pedantic -Iinclude examples/simulate.c -Ltarget/debug -lfairverity -Wl,-rpath,'$ORIGIN/debug' -o target/fairverity-sim
+          ./target/fairverity-sim
+          printf '#include "fairverity.h"\n' | c++ -std=c++17 -Iinclude -fsyntax-only -x c++ -
+
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check Cargo.lock against RustSec
+        run: |
+          cargo install cargo-audit --locked
+          cargo audit --deny warnings
