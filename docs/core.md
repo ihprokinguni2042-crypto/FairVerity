@@ -4,7 +4,7 @@ The core authenticates release manifests, compares game files with signed SHA-25
 
 ## Requirements
 
-Use Rust 1.89 or newer. Manifest signing and authentication use `ed25519-dalek`, `serde`, and `serde_json`. File verification uses `sha2` and `rustix`. Game-file checks and local evidence logs require Linux 5.6 or newer with `openat2` enabled. The manifest envelope, event and report types, and review rules are available independently of the Linux filesystem APIs. [Linux openat2](https://man7.org/linux/man-pages/man2/openat2.2.html) · [Ed25519 strict verification](https://docs.rs/ed25519-dalek/2.2.0/ed25519_dalek/struct.VerifyingKey.html#method.verify_strict)
+Use Rust 1.89 or newer. Manifest signing and authentication use `ed25519-dalek` 3, `serde`, and `serde_json`. File verification uses `sha2` and `rustix`. Game-file checks and local evidence logs require Linux 5.6 or newer with `openat2` enabled. The manifest envelope, event and report types, and review rules are available independently of the Linux filesystem APIs. [Linux openat2](https://man7.org/linux/man-pages/man2/openat2.2.html) · [Ed25519 strict verification](https://docs.rs/ed25519-dalek/3.0.0/ed25519_dalek/struct.VerifyingKey.html#method.verify_strict)
 
 ## Sign and verify a release
 
